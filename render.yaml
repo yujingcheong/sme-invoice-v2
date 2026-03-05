@@ -1,0 +1,72 @@
+services:
+  # Main Laravel Web Application
+  - type: web
+    name: sme-invoice-v2
+    runtime: docker
+    plan: free
+    region: oregon
+    buildCommand: docker build -t sme-invoice-v2 .
+    startCommand: docker run -p $PORT:80 sme-invoice-v2
+    healthCheckPath: /
+    envVars:
+      - key: APP_NAME
+        value: SME Invoice V2
+      - key: APP_ENV
+        value: production
+      - key: APP_KEY
+        sync: false  # User must generate and set via Dashboard
+      - key: APP_DEBUG
+        value: false
+      - key: APP_URL
+        value: https://sme-invoice-v2.onrender.com
+      - key: LOG_CHANNEL
+        value: errorlog
+      - key: LOG_LEVEL
+        value: info
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_HOST
+        fromDatabase:
+          name: sme-invoice-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: sme-invoice-db
+          property: port
+      - key: DB_DATABASE
+        fromDatabase:
+          name: sme-invoice-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: sme-invoice-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: sme-invoice-db
+          property: password
+      - key: SESSION_DRIVER
+        value: database
+      - key: SESSION_LIFETIME
+        value: 120
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: database
+      - key: FILESYSTEM_DISK
+        value: local
+      - key: MAIL_MAILER
+        value: log
+      - key: MAIL_FROM_ADDRESS
+        value: hello@example.com
+      - key: MAIL_FROM_NAME
+        value: SME Invoice V2
+      - key: VITE_APP_NAME
+        value: SME Invoice V2
+
+databases:
+  # PostgreSQL Database
+  - name: sme-invoice-db
+    databaseName: sme_invoice_v2
+    plan: free
+    ipAllowList: []  # Empty = allow from anywhere

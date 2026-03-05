@@ -1,0 +1,59 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# IDEs
+.idea
+.vscode
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Dependencies
+/vendor
+/node_modules
+
+# Build artifacts
+/public/hot
+/public/storage
+/public/build
+
+# Storage
+/storage/*.key
+/storage/logs
+/storage/framework/cache
+/storage/framework/sessions
+/storage/framework/testing
+/storage/framework/views
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Testing
+/tests
+/phpunit.xml
+/.phpunit.cache
+/.phpunit.result.cache
+
+# Documentation
+/docs
+README.md
+CHANGELOG.md
+
+# CI/CD
+/.github
+/.gitlab-ci.yml
+/docker-compose*.yml
+
+# Misc
+npm-debug.log
+yarn-error.log
+composer.lock
+package-lock.json

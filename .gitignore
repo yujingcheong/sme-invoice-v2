@@ -1,0 +1,69 @@
+# Laravel .gitignore for Production Deployment
+
+# Environment files (NEVER commit secrets!)
+/.env
+/.env.backup
+/.env.production
+!.env.example
+
+# Dependencies
+/node_modules
+/vendor
+
+# Build artifacts
+/public/hot
+/public/storage
+/public/build
+
+# IDE & Editors
+/.idea
+/.vscode
+/.fleet
+/.phpstorm.meta.php
+/_ide_helper.php
+/_ide_helper_models.php
+.phpstorm.meta.php
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Laravel specific
+/bootstrap/ssr
+/bootstrap/cache/*
+!/bootstrap/cache/.gitkeep
+/storage/*.key
+/storage/logs/*
+!/storage/logs/.gitkeep
+/storage/framework/cache/*
+!/storage/framework/cache/.gitkeep
+/storage/framework/sessions/*
+!/storage/framework/sessions/.gitkeep
+/storage/framework/testing/*
+!/storage/framework/testing/.gitkeep
+/storage/framework/views/*
+!/storage/framework/views/.gitkeep
+
+# Testing
+/.phpunit.cache
+/.phpunit.result.cache
+/coverage
+/phpunit.xml
+
+# Compiled assets (will be built on Render)
+/public/css
+/public/js
+/public/mix-manifest.json
+
+# Logs
+npm-debug.log
+yarn-error.log
+yarn-debug.log
+
+# Temporary files
+*.log
+*.cache
+*.tmp
